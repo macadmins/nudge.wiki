@@ -1,39 +1,98 @@
-* [`actionButtonPath`](userInterface#actionbuttonpath---type-string-default-value-nil)
-* [`fallbackLanguage`](userInterface#fallbacklanguage---type-string-default-value-en)
-* [`forceFallbackLanguage`](userInterface#forcefallbacklanguage---type-boolean-default-value-false)
-* [`forceScreenShotIcon`](userInterface#forcescreenshoticon---type-boolean-default-value-false)
-* [`iconDarkPath`](userInterface#icondarkpath---type-string-default-value-)
-* [`iconLightPath`](userInterface#iconlightpath---type-string-default-value-)
-* [`screenShotDarkPath`](userInterface#screenshotdarkpath---type-string-default-value-)
-* [`screenShotLightPath`](userInterface#screenshotlightpath---type-string-default-value-)
-* [`showDeferralCount`](userInterface#showdeferralcount---type-boolean-default-value-true)
-* [`simpleMode`](userInterface#simplemode---type-boolean-default-value-false)
-* [`singleQuitButton`](userInterface#singlequitbutton---type-boolean-default-value-false)
-* [`updateElements`](https://github.com/macadmins/nudge/wiki/userInterface#updateelements---type-array-default-value-)
-* [Example (JSON)](userInterface#example-json)
-* [Example (Mobile Configuration)](userInterface#example-mobile-configuration)
+# User Interface
 
-#### `actionButtonPath` - Type: String, Default Value: nil
-**v1.1.0 and higher only**
+* [Preferences](#preferences)
+  * [`actionButtonPath`](#actionbuttonpath)
+  * [`applicationTerminatedNotificationImagePath`](#applicationterminatednotificationimagepath)
+  * [`fallbackLanguage`](#fallbacklanguage)
+  * [`forceFallbackLanguage`](#forcefallbacklanguage)
+  * [`forceScreenShotIcon`](#forcescreenshoticon)
+  * [`iconDarkPath`](#icondarkpath)
+  * [`iconLightPath`](#iconlightpath)
+  * [`requiredInstallationDisplayFormat`](#requiredinstallationdisplayformat)
+  * [`screenShotDarkPath`](#screenshotdarkpath)
+  * [`screenShotLightPath`](#screenshotlightpath)
+  * [`showActivelyExploitedCVEs`](#showactivelyexploitedcves)
+  * [`showDeferralCount`](#showdeferralcount)
+  * [`showDaysRemainingToUpdate`](#showdaysremainingtoupdate)
+  * [`showRequiredDate`](#showrequireddate)
+  * [`simpleMode`](#simplemode)
+  * [`singleQuitButton`](#singlequitbutton)
+  * [`updateElements`](#updateelements)
+* [Examples](#examples)
+  * [Example Configuration - JSON](#example-configuration---json)
+  * [Example Configuration - Mobile](#example-configuration---mobile)
 
-A path to a URI for opening alternative actions, like [Jamf Self Service](https://docs.jamf.com/10.30.0/jamf-pro/administrator-guide/Jamf_Self_Service_for_macOS_URL_Schemes.html) items or [Munki Self Service](https://github.com/munki/munki/wiki/Munki-Links) items.
-* When using this key, you will lose the dynamic capability for `updateDevice` supporting minor / major upgrades, so it will be up to your separate tool to handle this logic.
+## Preferences
 
-Do not pass an empty string with this key or you will get the following error in the nudge logs
+### `actionButtonPath`
+
+* **Type**: String
+* **Default Value**: ""
+* **Required**: No
+* **Version**: v1.1.0 and later
+
+A path to a URI for opening alternative actions, like [Jamf Self Service](https://learn.jamf.com/en-US/bundle/jamf-pro-documentation-current/page/Jamf_Self_Service_for_macOS_URL_Schemes.html) items or [Munki Self Service](https://github.com/munki/munki/wiki/Munki-Links) items.
+
+**Note:** When using this key, you will lose the dynamic capability for `updateDevice` supporting minor / major upgrades, so it will be up to your separate tool to handle this logic.
+
+**Note:** Do not pass an empty string with this key or you will get the following error in the nudge logs
 > actionButtonPath contains empty string - actionButton will be unable to trigger any action required for major upgrades
 
-_NOTE: As of 1.1.6 (Mar 15, 2022) `actionButtonPath` should be configured under [osVersionRequirements](https://github.com/macadmins/nudge/wiki/osVersionRequirements#actionbuttonpath---type-string-default-value-nil)_
+**Note:** As of 1.1.6 (Mar 15, 2022) `actionButtonPath` should be configured under [osVersionRequirements](osVersionRequirements#actionbuttonpath)
 
-#### `fallbackLanguage` - Type: String, Default Value: "en"
+---
+
+### `applicationTerminatedNotificationImagePath`
+
+* **Type**: String
+* **Default Value**: ""
+* **Required**: No
+* **Version**: v2.0 and later
+
+A local image path for the notification event when Nudge terminates and application.
+
+---
+
+### `fallbackLanguage`
+
+* **Type**: String
+* **Default Value**: en
+* **Required**: No
+* **Version**: v.1.1.0 and later
+
 The language to revert to if no localizations are available for the device's current language.
 
-#### `forceFallbackLanguage` - Type: Boolean, Default Value: False
+---
+
+### `forceFallbackLanguage`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.0 and later
+
 Force the custom localizations to the value of `fallbackLanguage`.
 
-#### `forceScreenShotIcon` - Type: Boolean, Default Value: False
+---
+
+### `forceScreenShotIcon`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.0 and later
+
 Force the built-in ScreenShot icon to render in the UI if a ScreenShot path is not passed.
 
-#### `iconDarkPath` - Type: String, Default Value: ""
+---
+
+### `iconDarkPath`
+
+* **Type**: String
+* **Default Value**: ""
+* **Required**: No
+* **Version**: v1.1.0 and later
+
 A URI to a remote or local jpg, png, icns file that contains the icon for dark mode. This will replace the Apple logo on the left side of Nudge.
 
 **In Nudge v1.1.12.81495 and higher you can use base64 strings for `iconDarkPath`**
@@ -46,7 +105,15 @@ Prefix the base64 encoded string with `data:image/png;base64,` and add it to you
 
 Ensure there are no extra lines in the preferences.
 
-#### `iconLightPath` - Type: String, Default Value: ""
+---
+
+### `iconLightPath`
+
+* **Type**: String
+* **Default Value**: ""
+* **Required**: No
+* **Version**: v1.1.0 and later
+
 A URI to a remote or local jpg, png, icns file that contains the icon for light mode. This will replace the Apple logo on the left side of Nudge.
 
 **In Nudge v1.1.12.81495 and higher you can use base64 strings for `iconLightPath`**
@@ -59,7 +126,28 @@ Prefix the base64 encoded string with `data:image/png;base64,` and add it to you
 
 Ensure there are no extra lines in the preferences.
 
-#### `screenShotDarkPath` - Type: String, Default Value: ""
+---
+
+### `requiredInstallationDisplayFormat`
+
+* **Type**: String
+* **Default Value**: ""
+* **Required**: No
+* **Version**: v2.0 and later
+
+When utilizing `showRequiredDate`, set a custom display format; for example, `MM/dd/yyyy`. Be aware that the format you desire may not look good on the UI.
+
+For examples of valid date format strings, [see this cheatsheet](https://www.advancedswift.com/date-formatter-cheatsheet-formulas-swift/#date-formulas-cheatsheet).
+
+---
+
+### `screenShotDarkPath`
+
+* **Type**: String
+* **Default Value**: ""
+* **Required**: No
+* **Version**: v1.1.0 and later
+
 A URI to a remote or local jpg, png, icns file that contains the screen shot for dark mode. This will replace the Big Sur logo on the lower right side of Nudge. For example, you may want to show different images for Big Sur and Monterey:
 
 <img width="780" alt="BS-Update-Dark" src="https://user-images.githubusercontent.com/6446802/174131425-539fac66-1c3d-4302-93d1-df6fd18793f3.png">
@@ -75,13 +163,19 @@ Prefix the base64 encoded string with `data:image/png;base64,` and add it to you
 
 Ensure there are no extra lines in the preferences.
 
+---
 
-#### `screenShotLightPath` - Type: String, Default Value: ""
+### `screenShotLightPath`
+
+* **Type**: String
+* **Default Value**: ""
+* **Required**: No
+* **Version**: v1.1.0 and later
+
 A URI to a remote or local jpg, png, icns file that contains the screen shot for light mode. This will replace the Big Sur logo on the lower right side of Nudge. For example, you may want to show different images for Big Sur and Monterey:
 
 ![BigSur-Nudge-Light](https://user-images.githubusercontent.com/6446802/174131065-bf77b84f-dc0d-4c5f-aeec-56fbfb69440a.png)
 <img width="780" alt="Monterey-Nudge-Light" src="https://user-images.githubusercontent.com/6446802/174131074-e799a2b2-f7e0-4258-9440-a89fc1b284f7.png">
-
 
 **In Nudge v1.1.12.81495 and higher you can use base64 strings for `screenShotLightPath`**
 
@@ -93,22 +187,91 @@ Prefix the base64 encoded string with `data:image/png;base64,` and add it to you
 
 Ensure there are no extra lines in the preferences.
 
-#### `showDeferralCount` - Type: Boolean, Default Value: True
-**v1.1.0 and higher only**
+---
+
+### `showActivelyExploitedCVEs`
+
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v2.0 and later
+
+When disabled, Nudge will not show the Actively Exploited CVEs in the left sidebar.
+
+---
+
+### `showDeferralCount`
+
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v1.1.0 and later
+
 Enables the deferral count in simpleMode and standardMode. Defaults to true to maintain v1.0 compatibility.
 
 **Note**: While you can disable the deferral count, the deferral count behavior logic will still apply. This may confuse your users. Be mindful of disabling this setting.
 
-#### `simpleMode` - Type: Boolean, Default Value: False
-Enables Nudge to launch in the simplified user experience
+---
 
-#### `singleQuitButton` - Type: Boolean, Default Value: False
-Only display one quit button regardless of proximity to the due date
+### `showDaysRemainingToUpdate`
 
-#### `updateElements` - Type: Array, Default Value: []
-A list of dictionaries, enabling further customization to the Nudge UI. Please see the [updateElements wiki article](https://github.com/macadmins/nudge/wiki/updateElements) for more information.
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v2.0 and later
 
-### Example (JSON)
+When disabled, Nudge will not show the `Days Remaining To Update:` item on the left side of the UI.
+
+---
+
+### `showRequiredDate`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v2.0 and later
+
+When enabled, Nudge will also show the requiredInstallationDate as string formatted date.
+
+---
+
+### `simpleMode`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.0 and later
+
+Enables Nudge to launch in the simplified user experience.
+
+---
+
+### `singleQuitButton`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.0 and later
+
+Only display one quit button regardless of proximity to the due date.
+
+---
+
+### `updateElements`
+
+* **Type**: Array
+* **Default Value**: []
+* **Required**: No
+* **Version**: v2.0 and later
+
+A list of dictionaries, enabling further customization to the Nudge UI. Please see the [updateElements wiki article](updateElements) for more information.
+
+---
+
+## Examples
+
+### Example Configuration - JSON
+
 ```json
 {
   "userInterface": {
@@ -128,7 +291,8 @@ A list of dictionaries, enabling further customization to the Nudge UI. Please s
 }
 ```
 
-### Example (Mobile Configuration)
+### Example Configuration - Mobile
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
