@@ -1,27 +1,40 @@
-* [`acceptableApplicationBundleIDs`](optionalFeatures#acceptableapplicationbundleids---type-array-default-value--required-no)
-* [`acceptableAssertionUsage`](optionalFeatures#acceptableassertionusage---type-boolean-default-value-false-required-no)
-* [`acceptableAssertionApplicationNames`](optionalFeatures#acceptableassertionapplicationnames---type-array-default-value--required-no)
-* [`acceptableCameraUsage`](optionalFeatures#acceptablecameraUsage---type-boolean-default-value-false-required-no)
-* [`acceptableScreenSharingUsage`](optionalFeatures#acceptablescreensharingusage---type-boolean-default-value-false-required-no)
-* [`aggressiveUserExperience`](optionalFeatures#aggressiveuserexperience---type-boolean-default-value-true-required-no)
-* [`aggressiveUserFullScreenExperience`](optionalFeatures#aggressiveuserfullscreenexperience---type-boolean-default-value-true-required-no)
-* [`asyncronousSoftwareUpdate`](optionalFeatures#asyncronoussoftwareupdate-deprecated---type-boolean-default-value-true-required-no)
-* [`asynchronousSoftwareUpdate`](optionalFeatures#asynchronoussoftwareupdate---type-boolean-default-value-true-required-no)
-* [`attemptToFetchMajorUpgrade`](optionalFeatures#attempttofetchmajorupgrade---type-boolean-default-value-true-required-no)
-* [`attemptToBlockApplicationLaunches`](optionalFeatures#attemptToBlockApplicationLaunches---type-boolean-default-value-false-required-no)
-* [`blockedApplicationBundleIDs`](optionalFeatures#blockedApplicationBundleIDs---type-array-default-value--required-no)
-* [`disableSoftwareUpdateWorkflow`](optionalFeatures#disablesoftwareupdateworkflow---type-boolean-default-value-false-required-no)
-* [`enforceMinorUpdates`](optionalFeatures#enforceminorupdates---type-boolean-default-value-true-required-no)
-* [`terminateApplicationsOnLaunch`](optionalFeatures#terminateapplicationsonlaunch---type-boolean-default-value-false-required-no)
-* Examples
-  * [JSON](optionalFeatures#example-json)
-  * [Mobile Configuration](optionalFeatures#example-mobile-configuration)
+# Optional Features
 
----
+* [Preferences](#preferences)
+  * [`acceptableApplicationBundleIDs`](#acceptableapplicationbundleids)
+  * [`acceptableAssertionApplicationNames`](#acceptableassertionapplicationnames)
+  * [`acceptableAssertionUsage`](#acceptableassertionusage)
+  * [`acceptableCameraUsage`](#acceptablecamerausage)
+  * [`acceptableUpdatePreparingUsage`](#acceptableupdatepreparingusage)
+  * [`acceptableScreenSharingUsage`](#acceptablescreensharingusage)
+  * [`aggressiveUserExperience`](#aggressiveuserexperience)
+  * [`aggressiveUserFullScreenExperience`](#aggressiveuserfullscreenexperience)
+  * [`asyncronousSoftwareUpdate` **(Deprecated)**](#asyncronoussoftwareupdate-deprecated)
+  * [`asynchronousSoftwareUpdate`](#asynchronoussoftwareupdate)
+  * [`attemptToBlockApplicationLaunches`](#attempttoblockapplicationlaunches)
+  * [`attemptToCheckForSupportedDevice`](#attempttocheckforsupporteddevice)
+  * [`attemptToFetchMajorUpgrade`](#attempttofetchmajorupgrade)
+  * [`blockedApplicationBundleIDs`](#blockedapplicationbundleids)
+  * [`customSOFAFeedURL`](#customsofafeedurl)
+  * [`disableNudgeForStandardInstalls`](#disablenudgeforstandardinstalls)
+  * [`disableSoftwareUpdateWorkflow`](#disablesoftwareupdateworkflow)
+  * [`enforceMinorUpdates`](#enforceminorupdates)
+  * [`honorFocusModes`](#honorfocusmodes)
+  * [`refreshSOFAFeedTime`](#refreshsofafeedtime)
+  * [`terminateApplicationsOnLaunch`](#terminateapplicationsonlaunch)
+  * [`utilizeSOFAFeed`](#utilizesofafeed)
+* [Examples](#examples)
+  * [Example Configuration - JSON](#example-configuration---json)
+  * [Example Configuration - Mobile](#example-configuration---mobile)
 
-#### `acceptableApplicationBundleIDs` - Type: Array, Default Value: [], Required: No
+## Preferences
 
-**v1.1.7 and later**
+### `acceptableApplicationBundleIDs`
+
+* **Type**: Array
+* **Default Value**: []
+* **Required**: No
+* **Version**: v1.1.7 and later
 
 The application Bundle ID which Nudge allows without taking focus. (You can specify one or more Bundle ID.)
 
@@ -29,38 +42,47 @@ Disables Nudge's re-activation logic for the listed applications.  If one of the
 
 * Xcode is forced added to the `acceptableApplicationsList` when Nudge is running in debug mode.
 
-
 ---
 
-#### `acceptableAssertionUsage` - Type: Boolean, Default Value: False, Required: No
+### `acceptableAssertionApplicationNames`
 
-**v1.1.7 and later**
-
-When enabled, Nudge will not activate or re-activate when assertions are currently set by an application specified in [`acceptableAssertionApplicationNames`](optionalFeatures#acceptableassertionapplicationnames---type-array-default-value--required-no).
-
-Assertions, an Apple term, can be set by applications to request macOS disable things like display or system sleep. Some example can be found here: [Apple Developer: IOPMAssertionTypes](https://developer.apple.com/documentation/iokit/iopmlib_h/iopmassertiontypes)
-
-Written as a [potential mitigation](https://github.com/macadmins/nudge/issues/371#issuecomment-1151705895) for applications that are not detected by [`acceptableCameraUsage`](https://github.com/macadmins/nudge/wiki/optionalFeatures#acceptablecameraUsage---type-boolean-default-value-false-required-no) and [`acceptableScreenSharingUsage`](https://github.com/macadmins/nudge/wiki/optionalFeatures#acceptablescreensharingusage---type-boolean-default-value-false-required-no).
-
----
-
-#### `acceptableAssertionApplicationNames` - Type: Array, Default Value: [], Required: No
-
-**v1.1.7 and later**
+* **Type**: Array
+* **Default Value**:  
+* **Required**: No
+* **Version**: v1.1.7 and later
 
 The application names using assertions which Nudge allows without taking focus. You can specify one or more applications. To find the names please run `/usr/bin/pmset -g assertions` in Terminal while the application is open and running.
 
 For example this would be:
-- `zoom.us`
-- `Meeting Center`
 
-Requires [`acceptableAssertionUsage`](https://github.com/macadmins/nudge/wiki/optionalFeatures#acceptableassertionusage---type-boolean-default-value-false-required-no) to be enabled. 
+* `zoom.us`
+* `Meeting Center`
+
+Requires [`acceptableAssertionUsage`](#acceptableassertionusage) to be enabled.
 
 ---
 
-#### `acceptableCameraUsage` - Type: Boolean, Default Value: False, Required: No
+### `acceptableAssertionUsage`
 
-**v1.1.7 and later**
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.7 and later
+
+When enabled, Nudge will not activate or re-activate when assertions are currently set by an application specified in [`acceptableAssertionApplicationNames`](#acceptableassertionapplicationnames).
+
+Assertions, an Apple term, can be set by applications to request macOS disable things like display or system sleep. Some example can be found here: [Apple Developer: IOPMAssertionTypes](https://developer.apple.com/documentation/iokit/iopmlib_h/iopmassertiontypes)
+
+Written as a [potential mitigation](https://github.com/macadmins/nudge/issues/371#issuecomment-1151705895) for applications that are not detected by [`acceptableCameraUsage`](#acceptablecamerausage) and [`acceptableScreenSharingUsage`](#acceptablescreensharingusage).
+
+---
+
+### `acceptableCameraUsage`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.7 and later
 
 When enabled, Nudge will not activate or re-activate when the camera is on.
 
@@ -68,9 +90,25 @@ Note: `acceptableCameraUsage` will be ignored by Nudge when the host computer ha
 
 ---
 
-#### `acceptableScreenSharingUsage` - Type: Boolean, Default Value: False, Required: No
+### `acceptableUpdatePreparingUsage`
 
-**v1.1.7 and later**
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v2.0 and later
+
+When enabled, Nudge will not activate or re-activate when an update is being downloaded, prepared or staged.
+
+**Note:** Nudge can now bypass activations and re-activations when a macOS update is `Downloading`, `Preparing` or `Staged` for installation. To disable this functionality, set this preference to 'false'.
+
+---
+
+### `acceptableScreenSharingUsage`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.7 and later
 
 When enabled, Nudge will not activate or re-activate when screen sharing is active.
 
@@ -78,25 +116,34 @@ Note: `acceptableScreenSharingUsage` will be ignored by Nudge when the host comp
 
 ---
 
-#### `aggressiveUserExperience` - Type: Boolean, Default Value: True, Required: No
+### `aggressiveUserExperience`
 
-**v1.1.0 and later**
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v1.1.0 and later
 
-When disabled, Nudge will not hide all [non-`acceptableApplicationBundleIDs`](optionalFeatures#acceptableapplicationbundleids---type-array-default-value--required-no) after the [`requiredInstallationDate`](osVersionRequirements#requiredinstallationdate---type-string-for-json-or-date-for-profile-default-value--required-yes) or [`allowedDeferrals`](userExperience#alloweddeferrals---type-integer-default-value-1000000).
+When disabled, Nudge will not hide all applications not defined in [`acceptableApplicationBundleIDs`](#acceptableapplicationbundleids) after the [`requiredInstallationDate`](osVersionRequirements#requiredinstallationdate) or [`allowedDeferrals`](userExperience#alloweddeferrals).
 
 ---
 
-#### `aggressiveUserFullScreenExperience` - Type: Boolean, Default Value: True, Required: No
+### `aggressiveUserFullScreenExperience`
 
-**v1.1.7 and later**
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v1.1.7
 
 When disabled, Nudge will not create a blurred background when the computer is passed the deferral window.
 
 ---
 
-#### `asyncronousSoftwareUpdate` (deprecated) - Type: Boolean, Default Value: True, Required: No
+### `asyncronousSoftwareUpdate` **(Deprecated)**
 
-**v1.1.3 and earlier**
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v1.1.3 and earlier
 
 When disabled, Nudge will wait for Software Update to finish downloading (if any) updates before showing its UI.
 
@@ -104,72 +151,168 @@ When disabled, Nudge will wait for Software Update to finish downloading (if any
 
 ---
 
-#### `asynchronousSoftwareUpdate` - Type: Boolean, Default Value: True, Required: No
+### `asynchronousSoftwareUpdate`
 
-**v1.1.4 and later**
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v1.1.4 and later
 
 When disabled, Nudge will wait for Software Update to finish downloading (if any) updates before showing its UI.
 
 ---
 
-#### `attemptToFetchMajorUpgrade` - Type: Boolean, Default Value: True, Required: No
+### `attemptToBlockApplicationLaunches`
 
-**v1.1.4 and later**
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.7 and later
+
+When enabled, Nudge will attempt to block application launches after the required installation date.
+
+This key must be used in conjunction with [`blockedApplicationBundleIDs`](#blockedapplicationbundleids).
+
+A [Notification Profile](Getting-Started#notification-profile) should be implemented so the user can see why the application is closed.
+
+---
+
+### `attemptToCheckForSupportedDevice`
+
+* **Type**:
+* **Default Value**:
+* **Required**:
+* **Version**: v2.0 and later
+
+When disabled, Nudge will no longer compare the current device against the SOFA feed for the required update. If the device cannot install this update, Nudge will not present the Unsupported UI."
+
+---
+
+### `attemptToFetchMajorUpgrade`
+
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v1.1.4
 
 When disabled, Nudge will not attempt to download a major upgrade application via `softwareupdate`.
 
 ---
 
-#### `attemptToBlockApplicationLaunches` - Type: Boolean, Default Value: false, Required: No
+### `blockedApplicationBundleIDs`
 
-**v1.1.7 and later**
-
-When enabled, Nudge will attempt to block application launches after the required installation date.
-
-This key must be used in conjunction with [`blockedApplicationBundleIDs`](optionalFeatures#blockedApplicationBundleIDs---type-array-default-value--required-no).
-
-A [Notification Profile](Getting-Started#notification-profile) should be implemented so the user can see why the application is closed. 
-
----
-
-#### `blockedApplicationBundleIDs` - Type: Array, Default Value: [], Required: No
-
-**v1.1.7 and later**
+* **Type**: Array
+* **Default Value**: []
+* **Required**: No
+* **Version**: v1.1.7 and later
 
 The application Bundle ID which Nudge blocks from launching after the required installation date. You can specify one or more Bundle ID.
 
-For example this would be:
-- `us.zoom.xos`
-- `com.microsoft.Word`
+For example, to block Zoom and Word:
+
+* `us.zoom.xos`
+* `com.microsoft.Word`
 
 Note: Do not try to block `com.apple.finder` in conjunction with `terminateApplicationsOnLaunch` as launchd will immediately try relaunch it causing loopy behaviour.
 
 ---
 
-#### `disableSoftwareUpdateWorkflow` - Type: Boolean, Default Value: False, Required: No
+### `customSOFAFeedURL`
 
-**v1.1.5 and later**
+* **Type**: String
+* **Default Value**: []
+* **Required**: No
+* **Version**: v2.0 and later
 
-When enabled, Nudge will not attempt to download a minor update via `softwareupdate`.
-
-See also: [`majorUpgradeAppPath`](osVersionRequirements#majorupgradeapppath---type-string-default-value--required-no)
+A URL path to use a custom SOFA feed.
 
 ---
 
-#### `enforceMinorUpdates` - Type: Boolean, Default Value: True, Required: No
+### `disableNudgeForStandardInstalls`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v2.0 and later
+
+When utilizing a SOFA feed and disableNudgeForStandardInstalls is true, Nudge will only enforce updates with published CVEs.
+
+---
+
+### `disableSoftwareUpdateWorkflow`
+
+* **Type**: Bool
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.5 and later
+
+When enabled, Nudge will not attempt to download a minor update via `softwareupdate`.
+
+See also: [`majorUpgradeAppPath`](osversionrequirements#majorupgradeapppath)
+
+---
+
+### `enforceMinorUpdates`
+
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v1.1.0 and later
 
 When enabled, Nudge will enforce minor updates. This should likely **never** be disabled.
 
 ---
 
-#### `terminateApplicationsOnLaunch` - Type: Boolean, Default Value: False, Required: No
-When enabled, Nudge will terminate the applications listed in `blockedApplicationBundleIDs` upon initial launch.
+### `honorFocusModes`
 
-A [Notification Profile](Getting-Started#notification-profile) should be implemented so the user can see why the application is closed. 
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v2.0 and later
+
+When enabled, Nudge will not activate or re-activate when a user is in DoNotDisturb/Focus status. This feature is expiremental and may not work in all user settings.
 
 ---
 
-### Example (JSON)
+### `refreshSOFAFeedTime`
+
+* **Type**: Integer
+* **Default Value**: 86400
+* **Required**: No
+* **Version**: v2.0 and later
+
+The maximum age the cached SOFA feed file can be on disk. When this file age expires, Nudge will re-assess the SOFA feed for updates. Please be mindful of changing this value as there is an associated cost for maintaining the SOFA service.
+
+---
+
+### `terminateApplicationsOnLaunch`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v1.1.7 and later
+
+When enabled, Nudge will terminate the applications listed in `blockedApplicationBundleIDs` upon initial launch.
+
+A [Notification Profile](Getting-Started#notification-profile) should be implemented so the user can see why the application is closed.
+
+---
+
+### `utilizeSOFAFeed`
+
+* **Type**: Boolean
+* **Default Value**: True
+* **Required**: No
+* **Version**: v2.0 and later
+
+When enabled, Nudge will utilize the SOFA feed url for update data.
+
+---
+
+## Examples
+
+### Example Configuration - JSON
+
 ```json
 {
   "optionalFeatures": {
@@ -191,7 +334,8 @@ A [Notification Profile](Getting-Started#notification-profile) should be impleme
 }
 ```
 
-### Example (Mobile Configuration)
+### Example Configuration - Mobile
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
