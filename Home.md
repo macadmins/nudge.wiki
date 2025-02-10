@@ -19,6 +19,7 @@ The following operating system versions have been tested:
 - macOS 12.0 ~ 12.7
 - macOS 13.0 ~ 13.6.2
 - macOS 14.0 ~ 14.5
+- macOS 15.0 ~ 15.3
 
 ## Troubleshooting
 Before submitting any issues to Nudge, please ensure you using the [latest version](https://github.com/macadmins/nudge/releases). You can find the version you are using by running Nudge and clicking on the `?` button at the top left.
