@@ -21,7 +21,7 @@
     * [`loadLaunchAgent`](#loadlaunchagent)
     * [`maxRandomDelayInSeconds`](#maxrandomdelayinseconds)
     * [`noTimers`](#notimers)
-    * [`nudgeMajorUpgradeEventLaunch`](#nudgemajorupgradeeventlaunch)
+    * [`nudgeMajorUpgradeEventLaunchDelay`](#nudgemajorupgradeeventlaunchdelay)
     * [`nudgeMinorUpdateEventLaunchDelay`](#nudgeminorupdateeventlaunchdelay)
     * [`nudgeRefreshCycle`](#nudgerefreshcycle)
     * [`randomDelay`](#randomdelay)
@@ -268,7 +268,7 @@ This will disable _all_ functionality related to the `userExperience` preference
 
 ---
 
-### `nudgeMajorUpgradeEventLaunch`
+### `nudgeMajorUpgradeEventLaunchDelay`
 
 * **Type**: Integer
 * **Default Value**: 0
