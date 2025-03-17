@@ -4,6 +4,7 @@
   * [Preferences](#preferences)
     * [`allowGracePeriods`](#allowgraceperiods)
     * [`allowLaterDeferralButton`](#allowlaterdeferralbutton)
+    * [`allowMovableWindow`](#allowMovableWindow)
     * [`allowUserQuitDeferrals`](#allowuserquitdeferrals)
     * [`allowedDeferrals`](#alloweddeferrals)
     * [`allowedDeferralsUntilForcedSecondaryQuitButton`](#alloweddeferralsuntilforcedsecondaryquitbutton)
@@ -54,6 +55,17 @@ When using this feature, Nudge will remind the user after the grace period.
 * **Version**: v1.1.10 and later
 
 Allows the user to press the **Later** button through the custom deferrals UI.
+
+---
+
+### `allowMovableWindow`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v2.0 and later
+
+Setting to `True` allows users to move the Nudge window.
 
 ---
 
