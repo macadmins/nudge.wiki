@@ -429,6 +429,6 @@ For full examples please see the Example Assets folder in this repo.
 - [Mobile Config](https://github.com/macadmins/nudge/blob/main/Example%20Assets/com.github.macadmins.Nudge.mobileconfig)
 
 # Further reading
-Please the read [[Getting Started|Getting Started]] page.
+Please read the [[Getting Started]] page.
 
 For an authoritative list of the preferences, please see the sidebar for all articles.
