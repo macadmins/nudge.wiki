@@ -162,7 +162,7 @@ Added in Nudge 2.0
 
 ## Simulate Date (`-simulate-date`)
 
-To test a date and time other than the current date and time. User the format "YYYY-MM-ddTHH:mm:ssZ". 
+To test a date and time other than the current date and time. Use the format "YYYY-MM-ddTHH:mm:ssZ". 
 
 Added in Nudge 2.0
 
