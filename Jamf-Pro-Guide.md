@@ -3,7 +3,7 @@
 ## Contents
 - [Best-effort Support](#best-effort-support)
 - [Presentations](#presentations)
-- [Plan Your Deployment Stategy](#plan-your-deployment-strategy)
+- [Plan Your Deployment Strategy](#plan-your-deployment-strategy)
 - [Configuration Methods](#configuration-methods)
 - [Notifications](#notifications)
 - [Packages](#packages)
