@@ -27,7 +27,7 @@ Make sure the preference domain is set to `com.github.macadmins.Nudge` and not t
 
 ## Did you spell the name of the json file correctly?
 
--rw-r--r-- 1    root    wheel    230 May 25 10:32 `com.github.macamdins.Nudge.json` (what's wrong with my example?)
+-rw-r--r-- 1    root    wheel    230 May 25 10:32 `com.github.macadmins.Nudge.json` (what's wrong with my example?)
 
 ## Over-configuring Nudge
 
