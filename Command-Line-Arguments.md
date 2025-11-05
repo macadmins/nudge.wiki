@@ -15,6 +15,13 @@
 
 ---
 
+## Launch Nudge using your configuration options
+Run this with no options to see how Nudge will behave when run by the LaunchAgent. (Note that there is a delay by default, see Disable Random Delay)
+
+``` console
+/Applications/Utilities/Nudge.app/Contents/MacOS/Nudge
+```
+
 ## Version (`-version`)
 
 Use the `-version` argument to determine the installed version of Nudge:
