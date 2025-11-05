@@ -16,7 +16,7 @@
 ---
 
 ## Launch Nudge using your configuration options
-Run this with no options to see how Nudge will behave when run by the default LaunchAgent. (Note that there is a delay by default, see Disable Random Delay)
+Run this with no options to see how Nudge will behave when run by the default LaunchAgent. (Note that there is a delay by default, see [Disable Random Delay](Command-Line-Arguments#disable-random-delay--disable-random-delay))
 
 ``` console
 /Applications/Utilities/Nudge.app/Contents/MacOS/Nudge
