@@ -9,6 +9,7 @@
   * [`acceptableScreenSharingUsage`](#acceptablescreensharingusage)
   * [`aggressiveUserExperience`](#aggressiveuserexperience)
   * [`aggressiveUserFullScreenExperience`](#aggressiveuserfullscreenexperience)
+  * [`allowMovableWindowDuringAggressiveUserExperience`](#allowmovablewindowduringaggressiveuserexperience)
   * [`asyncronousSoftwareUpdate` **(Deprecated)**](#asyncronoussoftwareupdate-deprecated)
   * [`asynchronousSoftwareUpdate`](#asynchronoussoftwareupdate)
   * [`attemptToBlockApplicationLaunches`](#attempttoblockapplicationlaunches)
@@ -135,6 +136,19 @@ When disabled, Nudge will not hide all applications not defined in [`acceptableA
 * **Version**: v1.1.7
 
 When disabled, Nudge will not create a blurred background when the computer is passed the deferral window.
+
+---
+
+### `allowMovableWindowDuringAggressiveUserExperience`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v2.1.3.81860
+
+When enabled, allows the Nudge window to be movable during aggressive user experience mode (after the required installation date). When disabled (default), window movability is controlled solely by the allowMovableWindow setting in userExperience. This provides flexibility to allow users to move the window out of the way during critical update enforcement periods
+
+(Note: This key is only used with Nudge v2.1 and higher)
 
 ---
 
