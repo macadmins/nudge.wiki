@@ -15,6 +15,7 @@
   * [`showDeferralCount`](#showdeferralcount)
   * [`showDaysRemainingToUpdate`](#showdaysremainingtoupdate)
   * [`showRequiredDate`](#showrequireddate)
+  * [`showRequiredOSVersion`](#showrequiredosversion)
   * [`simpleMode`](#simplemode)
   * [`singleQuitButton`](#singlequitbutton)
   * [`updateElements`](#updateelements)
@@ -232,6 +233,19 @@ When disabled, Nudge will not show the `Days Remaining To Update:` item on the l
 * **Version**: v2.0 and later
 
 When enabled, Nudge will also show the requiredInstallationDate as string formatted date.
+
+---
+
+### `showRequiredOSVersion`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v2.1.0.81845 and later
+
+When enabled, Nudge will show the requiredMinimumOSVersion on the user interface.
+
+(Note: This key is only used with Nudge v2.0 and higher)
 
 ---
 
