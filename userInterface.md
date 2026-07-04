@@ -2,6 +2,7 @@
 
 * [Preferences](#preferences)
   * [`actionButtonPath`](#actionbuttonpath)
+  * [`activelyExploitedCVEsLabel`](#activelyexploitedcvesLabel)
   * [`applicationTerminatedNotificationImagePath`](#applicationterminatednotificationimagepath)
   * [`fallbackLanguage`](#fallbacklanguage)
   * [`forceFallbackLanguage`](#forcefallbacklanguage)
@@ -12,6 +13,7 @@
   * [`screenShotDarkPath`](#screenshotdarkpath)
   * [`screenShotLightPath`](#screenshotlightpath)
   * [`showActivelyExploitedCVEs`](#showactivelyexploitedcves)
+  * [`showActivelyExploitedCVEsAsCount`](#showactivelyexploitedcvesascount)
   * [`showDeferralCount`](#showdeferralcount)
   * [`showDaysRemainingToUpdate`](#showdaysremainingtoupdate)
   * [`showRequiredDate`](#showrequireddate)
@@ -40,6 +42,17 @@ A path to a URI for opening alternative actions, like [Jamf Self Service](https:
 > actionButtonPath contains empty string - actionButton will be unable to trigger any action required for major upgrades
 
 **Note:** As of 1.1.6 (Mar 15, 2022) `actionButtonPath` should be configured under [osVersionRequirements](osVersionRequirements#actionbuttonpath)
+
+---
+
+### `activelyExploitedCVEsLabel`
+
+* **Type**: String
+* **Default Value**: "Actively Exploited CVEs:"
+* **Required**: No
+* **Version**: v2.1 and later
+
+Customizes the label text for the Actively Exploited CVEs field in the left sidebar. This allows admins to use more user-friendly terminology instead of technical jargon.
 
 ---
 
@@ -200,6 +213,16 @@ Ensure there are no extra lines in the preferences.
 When disabled, Nudge will not show the Actively Exploited CVEs in the left sidebar.
 
 ---
+### `showActivelyExploitedCVEsAsCount`
+
+* **Type**: Boolean
+* **Default Value**: False
+* **Required**: No
+* **Version**: v2.1 and later
+
+When enabled, Nudge will display the actual count of actively exploited CVEs instead of True/False. This provides more specific information to users about the security updates.
+
+---
 
 ### `showDeferralCount`
 
@@ -241,11 +264,9 @@ When enabled, Nudge will also show the requiredInstallationDate as string format
 * **Type**: Boolean
 * **Default Value**: False
 * **Required**: No
-* **Version**: v2.1.0.81845 and later
+* **Version**: v2.1 later
 
 When enabled, Nudge will show the requiredMinimumOSVersion on the user interface.
-
-(Note: This key is only used with Nudge v2.0 and higher)
 
 ---
 
