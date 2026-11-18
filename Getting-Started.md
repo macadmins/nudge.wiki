@@ -160,7 +160,7 @@ Save the profile changes, double click the profile file in the Finder, then go t
 
 `/Applications/Utilities/Nudge.app/Contents/MacOS/Nudge -simulate-os-version "14.2" -disable-random-delay`
 
-If everything went well, Nudge should launch and it should ask you to update macOS to the required version. If this did not happen, now is a good time to look at the documentation for logging. To view past Nudge logs, use the following command:
+If everything went well, Nudge should launch and it should ask you to update macOS to the required version. If this did not happen, now is a good time to look at the documentation for [Logging](https://github.com/macadmins/nudge/wiki/Logging) To view past Nudge logs, use the following command:
 
 `log show --predicate 'subsystem == "com.github.macadmins.Nudge"' --style syslog --color none`
 
